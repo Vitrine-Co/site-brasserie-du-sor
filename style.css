@@ -98,7 +98,6 @@ p { margin: 0 0 1em; }
 
 /* Entrée : on passe de la terrasse à la salle en défilant */
 .entree { position: relative; background: #14100C; }
-.js .entree { height: 260vh; height: 260svh; }
 .entree-scene {
   position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; color: var(--blanc);
 }

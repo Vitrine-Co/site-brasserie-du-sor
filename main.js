@@ -44,49 +44,121 @@
       var dedans = entree.querySelector(".entree-texte--dedans .entree-contenu");
       var blocDehors = entree.querySelector(".entree-texte--dehors");
       var indice = entree.querySelector(".entree-indice");
-      var dernier = -1;
 
-      majEntree = function () {
-        var course = entree.offsetHeight - window.innerHeight;
-        var p = course > 0 ? borne(-entree.getBoundingClientRect().top / course) : 0;
-        if (Math.abs(p - dernier) < 0.0005) return;
-        dernier = p;
+      // Dessine la scène pour un avancement p (0 = devant la façade, 1 = dans la salle)
+      var dessiner = function (p) {
+        // On marche vers la porte : ça accélère un peu, avec un très léger pas
+        var avance = phase(p, 0, 0.6);
+        var zoom = 1 + Math.pow(avance, 1.6) * 1.5;
+        var pas = Math.sin(avance * Math.PI * 4) * 3 * (1 - avance);
+        facade.style.transform = "translateY(" + pas.toFixed(2) + "px) scale(" + zoom.toFixed(4) + ")";
+        facade.style.opacity = (1 - phase(p, 0.48, 0.66)).toFixed(3);
 
-        // On avance vers la porte
-        var avance = douce(phase(p, 0, 0.62));
-        facade.style.transform = "scale(" + (1 + avance * 1.25).toFixed(4) + ")";
-        facade.style.opacity = (1 - phase(p, 0.5, 0.7)).toFixed(3);
+        // Le passage de la porte : un bref noir
+        var s = p < 0.55 ? phase(p, 0.36, 0.55) : 1 - phase(p, 0.55, 0.78);
+        seuilNoir.style.opacity = (douce(s) * 0.85).toFixed(3);
 
-        // Le passage du seuil : un court assombrissement
-        var s = p < 0.56 ? phase(p, 0.38, 0.56) : 1 - phase(p, 0.56, 0.76);
-        seuilNoir.style.opacity = (douce(s) * 0.7).toFixed(3);
-
-        // La salle apparaît et se pose
-        salle.style.opacity = phase(p, 0.5, 0.72).toFixed(3);
-        salle.style.transform = "scale(" + (1.16 - sortie(phase(p, 0.5, 1)) * 0.16).toFixed(4) + ")";
+        // La salle s'ouvre devant nous et se pose
+        salle.style.opacity = phase(p, 0.5, 0.7).toFixed(3);
+        salle.style.transform = "scale(" + (1.22 - sortie(phase(p, 0.5, 1)) * 0.22).toFixed(4) + ")";
 
         // Textes
-        var d = phase(p, 0.02, 0.24);
+        var d = phase(p, 0, 0.2);
         dehors.style.opacity = (1 - d).toFixed(3);
-        dehors.style.transform = "translateY(" + (-36 * d).toFixed(1) + "px)";
+        dehors.style.transform = "translateY(" + (-30 * d).toFixed(1) + "px)";
         blocDehors.style.visibility = d >= 1 ? "hidden" : "";
-        var i = sortie(phase(p, 0.72, 0.92));
+        var i = sortie(phase(p, 0.74, 1));
         dedans.style.opacity = i.toFixed(3);
-        dedans.style.transform = "translateY(" + (18 * (1 - i)).toFixed(1) + "px)";
-        indice.style.opacity = (1 - phase(p, 0, 0.06)).toFixed(3);
-        indice.style.visibility = p > 0.06 ? "hidden" : "";
+        dedans.style.transform = "translateY(" + (16 * (1 - i)).toFixed(1) + "px)";
+        indice.style.opacity = (1 - phase(p, 0, 0.1)).toFixed(3);
+        indice.style.visibility = p > 0.1 ? "hidden" : "";
       };
 
       // Précharge la salle pour qu'elle soit prête au passage de la porte
       var pre = new Image();
       pre.src = salle.querySelector("img").src;
 
-      // Le lien « Entrez » fait défiler jusqu'à l'intérieur, pas jusqu'à la suite
-      indice.addEventListener("click", function (e) {
-        e.preventDefault();
-        var course = entree.offsetHeight - window.innerHeight;
-        window.scrollTo({ top: entree.offsetTop + course * 0.92, behavior: "smooth" });
+      var etat = "dehors";            // dehors | marche | dedans
+      var p = 0, verrou = 0, derniereMolette = 0;
+      var arriveeEnHaut = 0; // mis à jour par majEntree
+
+      var jouer = function (vers) {
+        if (etat === "marche") return;
+        var depart = p, cible = vers === "dedans" ? 1 : 0;
+        if (depart === cible) return;
+        var duree = vers === "dedans" ? 1900 : 1100;
+        var t0 = null;
+        etat = "marche";
+        entree.classList.add("entree--marche");
+        function image(t) {
+          if (t0 === null) t0 = t;
+          var k = borne((t - t0) / duree);
+          // la marche est régulière ; on laisse le dessin gérer les accélérations
+          p = depart + (cible - depart) * (vers === "dedans" ? k : douce(k));
+          dessiner(p);
+          if (k < 1) { requestAnimationFrame(image); return; }
+          etat = vers;
+          entree.classList.remove("entree--marche");
+          verrou = performance.now() + 450;
+        }
+        requestAnimationFrame(image);
+      };
+
+      var enHaut = function () { return window.scrollY <= 2; };
+
+      // Molette : un seul cran suffit pour entrer
+      window.addEventListener("wheel", function (e) {
+        var maintenant = performance.now();
+        var enchaine = maintenant - derniereMolette < 140;
+        derniereMolette = maintenant;
+        if (etat === "marche") { e.preventDefault(); return; }
+        // On laisse finir l'inertie du pavé tactile avant de rendre la main
+        if (maintenant < verrou || (enchaine && maintenant < verrou + 900)) {
+          if (enHaut()) { e.preventDefault(); verrou = Math.max(verrou, maintenant + 120); return; }
+        }
+        if (!enHaut()) return;
+        if (e.deltaY > 0 && etat === "dehors") { e.preventDefault(); jouer("dedans"); }
+        else if (e.deltaY < 0 && etat === "dedans") {
+          // Si on vient juste de remonter en haut d'un grand coup, on ne ressort pas tout de suite
+          if (enchaine && maintenant - arriveeEnHaut < 700) { e.preventDefault(); return; }
+          e.preventDefault(); jouer("dehors");
+        }
+      }, { passive: false });
+
+      // Tactile : un petit glissement vers le haut suffit
+      var yDepart = null;
+      window.addEventListener("touchstart", function (e) { yDepart = e.touches[0].clientY; }, { passive: true });
+      window.addEventListener("touchmove", function (e) {
+        if (etat === "marche") { e.preventDefault(); return; }
+        if (yDepart === null || !enHaut()) return;
+        var dy = yDepart - e.touches[0].clientY;
+        if (dy > 12 && etat === "dehors") { e.preventDefault(); yDepart = null; jouer("dedans"); }
+        else if (dy < -12 && etat === "dedans") { e.preventDefault(); yDepart = null; jouer("dehors"); }
+      }, { passive: false });
+
+      // Clavier
+      window.addEventListener("keydown", function (e) {
+        var actif = document.activeElement;
+        if (!enHaut() || (actif && actif.matches && actif.matches("input, textarea, select, button"))) return;
+        var bas = ["ArrowDown", "PageDown", " ", "Spacebar"].indexOf(e.key) > -1;
+        var haut = ["ArrowUp", "PageUp"].indexOf(e.key) > -1;
+        if (etat === "marche" && (bas || haut)) { e.preventDefault(); return; }
+        if (bas && etat === "dehors") { e.preventDefault(); jouer("dedans"); }
+        else if (haut && etat === "dedans") { e.preventDefault(); jouer("dehors"); }
       });
+
+      // « Entrez »
+      indice.addEventListener("click", function (e) { e.preventDefault(); jouer("dedans"); });
+
+      // Si on arrive plus bas dans la page (rechargement, barre de défilement), on est déjà à l'intérieur
+      var etaitEnHaut = true;
+      majEntree = function () {
+        var h = enHaut();
+        if (h && !etaitEnHaut) arriveeEnHaut = performance.now();
+        etaitEnHaut = h;
+        if (etat === "dehors" && !h) { p = 1; dessiner(1); etat = "dedans"; }
+      };
+      dessiner(0);
     }
   }
 
