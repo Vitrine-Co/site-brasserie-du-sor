@@ -86,7 +86,7 @@
         if (etat === "marche") return;
         var depart = p, cible = vers === "dedans" ? 1 : 0;
         if (depart === cible) return;
-        var duree = vers === "dedans" ? 1900 : 1100;
+        var duree = vers === "dedans" ? 1400 : 850;
         var t0 = null;
         etat = "marche";
         entree.classList.add("entree--marche");
