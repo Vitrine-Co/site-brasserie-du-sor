@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body class="page-interne">
 
@@ -16,7 +17,7 @@
   <div class="conteneur">
     <a class="logo" href="index.html"><strong>Brasserie du Sor</strong><span>Soual · Tarn</span></a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span></span><span></span><span></span>
     </button>
     <nav id="nav" class="nav" aria-label="Navigation principale">
       <ul>
@@ -46,7 +47,7 @@
         <button type="button" data-filtre="terrasse" aria-pressed="false">La terrasse</button>
         <button type="button" data-filtre="plats" aria-pressed="false">Nos plats</button>
       </div>
-      <div class="galerie">
+      <div class="galerie" data-cascade>
         <button type="button" data-cat="terrasse"><img src="img/hero-terrasse.jpg" alt="La terrasse un soir d'été, sous les lampions" loading="lazy"></button>
         <button type="button" data-cat="plats"><img src="img/plat-entrecote.jpg" alt="Entrecôte grillée et frites maison" loading="lazy"></button>
         <button type="button" data-cat="salle"><img src="img/salle-comptoir.jpg" alt="Le comptoir et les ardoises" loading="lazy"></button>

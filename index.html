@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add("js")</script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,7 +34,7 @@
   <div class="conteneur">
     <a class="logo" href="index.html"><strong>Brasserie du Sor</strong><span>Soual · Tarn</span></a>
     <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <span></span><span></span><span></span>
     </button>
     <nav id="nav" class="nav" aria-label="Navigation principale">
       <ul>
@@ -47,19 +48,41 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="conteneur">
-      <p class="lieu">Place de l'Église · Soual</p>
-      <h1>Brasserie du Sor</h1>
-      <p class="sous-titre">Cuisine maison &amp; terrasse sous les platanes, depuis 1987.</p>
-      <div class="boutons">
-        <a class="btn btn--brique" href="reservation.html">Réserver une table</a>
-        <a class="btn btn--contour" href="infos.html">Voir nos horaires</a>
+  <section class="entree" aria-label="Bienvenue à la Brasserie du Sor">
+    <div class="entree-scene">
+      <div class="entree-calque entree-facade"><img src="img/hero-terrasse.jpg" alt="La façade et la terrasse de la brasserie, un soir d'été" fetchpriority="high" width="2000" height="1333"></div>
+      <div class="entree-calque entree-salle" aria-hidden="true"><img src="img/entree-salle.jpg" alt="" width="2000" height="1333"></div>
+      <div class="entree-voile"></div>
+      <div class="entree-seuil"></div>
+
+      <div class="entree-texte entree-texte--dehors">
+        <div class="conteneur">
+          <div class="entree-contenu">
+            <p class="lieu">Place de l'Église · Soual</p>
+            <h1>Brasserie du Sor</h1>
+            <p class="sous-titre">Cuisine maison &amp; terrasse sous les platanes, depuis 1987.</p>
+            <div class="boutons">
+              <a class="btn btn--brique" href="reservation.html">Réserver une table</a>
+              <a class="btn btn--contour" href="infos.html">Voir nos horaires</a>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <div class="entree-texte entree-texte--dedans" aria-hidden="true">
+        <div class="conteneur">
+          <div class="entree-contenu">
+            <p class="lieu">Bienvenue</p>
+            <p class="entree-phrase">Installez-vous,<br>on s'occupe du reste.</p>
+          </div>
+        </div>
+      </div>
+
+      <a class="entree-indice" href="#suite"><span>Entrez</span><i aria-hidden="true"></i></a>
     </div>
   </section>
 
-  <div class="bandeau">
+  <div class="bandeau" id="suite">
     <ul>
       <li>Du mardi au dimanche midi</li>
       <li>Formule du midi 16,50 €</li>
@@ -68,9 +91,9 @@
   </div>
 
   <section class="section">
-    <div class="conteneur deux-col apparait">
-      <img src="img/cuisine-chef.jpg" alt="Le chef émince des herbes fraîches en cuisine" loading="lazy" width="1400" height="933">
-      <div>
+    <div class="conteneur deux-col">
+      <div class="image-revele"><img src="img/cuisine-chef.jpg" alt="Le chef émince des herbes fraîches en cuisine" loading="lazy" width="1400" height="933"></div>
+      <div class="apparait">
         <h2>La maison</h2>
         <p>Les Durand ont repris le café de la place en 1987. À l'époque, il y avait trois tables et un baby-foot. Aujourd'hui c'est Julien, le fils, qui tient les fourneaux, et Martine est toujours en salle le midi.</p>
         <p>On travaille avec les gens du coin : la viande vient de la boucherie Cabrol à Soual, les légumes du marché de Castres le samedi, le pain de chez Roques. Tout est fait ici, frites comprises.</p>
@@ -87,12 +110,12 @@
         <h2>À l'ardoise</h2>
         <p>La carte change avec le marché. Voici ce qu'on sert en ce moment.</p>
       </div>
-      <div class="ardoise apparait">
-        <div class="formule">
+      <div class="ardoise">
+        <div class="formule apparait">
           <strong>Formule du midi · 16,50 €</strong><br>
           Entrée + plat ou plat + dessert, du mardi au vendredi. Café offert.
         </div>
-        <ul>
+        <ul data-cascade>
           <li>
             <div class="ligne"><span class="nom">Salade de gésiers confits</span><span class="points"></span><span class="prix">12 €</span></div>
             <div class="detail">Croûtons à l'ail, noix, vinaigrette à l'huile de noix</div>
@@ -125,7 +148,7 @@
 
   <section class="section section--bleu">
     <div class="conteneur">
-      <div class="services apparait">
+      <div class="services" data-cascade>
         <div>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="14" r="9"/><path d="M24 23v18M16 41h16M15 14h18"/></svg>
           <h3>Terrasse</h3>
@@ -160,7 +183,7 @@
         <span class="note-google">4,6</span>
         <div><span class="etoiles" aria-hidden="true">★★★★★</span><br><small>312 avis sur Google</small></div>
       </div>
-      <div class="avis apparait">
+      <div class="avis" data-cascade>
         <blockquote>
           <p>« On y mange le midi avec les collègues deux fois par semaine. Formule copieuse, service rapide, et Martine connaît tout le monde. »</p>
           <cite>Sébastien R. · Castres</cite>

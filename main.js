@@ -13,15 +13,97 @@
     6: [[12 * 60, 14 * 60], [19 * 60, 22 * 60]]
   };
 
+  var mouvementReduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   /* ---------- Header ---------- */
   var header = document.querySelector(".header");
   var accueil = document.body.classList.contains("page-accueil");
+  var entree = document.querySelector(".entree");
   function majHeader() {
     if (!header || !accueil) return;
-    header.classList.toggle("header--plein", window.scrollY > 40);
+    // Sur l'accueil, le header reste transparent tant qu'on est dans l'entrée
+    var seuil = entree ? entree.offsetTop + entree.offsetHeight - header.offsetHeight - 1 : 40;
+    header.classList.toggle("header--plein", window.scrollY > seuil);
   }
+
+  /* ---------- Entrée : de la terrasse à la salle ---------- */
+  function borne(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function phase(p, a, b) { return borne((p - a) / (b - a)); }
+  function douce(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function sortie(t) { return 1 - Math.pow(1 - t, 3); }
+
+  var majEntree = function () {};
+  if (entree) {
+    if (mouvementReduit) {
+      entree.classList.add("entree--statique");
+    } else {
+      var facade = entree.querySelector(".entree-facade");
+      var salle = entree.querySelector(".entree-salle");
+      var seuilNoir = entree.querySelector(".entree-seuil");
+      var dehors = entree.querySelector(".entree-texte--dehors .entree-contenu");
+      var dedans = entree.querySelector(".entree-texte--dedans .entree-contenu");
+      var blocDehors = entree.querySelector(".entree-texte--dehors");
+      var indice = entree.querySelector(".entree-indice");
+      var dernier = -1;
+
+      majEntree = function () {
+        var course = entree.offsetHeight - window.innerHeight;
+        var p = course > 0 ? borne(-entree.getBoundingClientRect().top / course) : 0;
+        if (Math.abs(p - dernier) < 0.0005) return;
+        dernier = p;
+
+        // On avance vers la porte
+        var avance = douce(phase(p, 0, 0.62));
+        facade.style.transform = "scale(" + (1 + avance * 1.25).toFixed(4) + ")";
+        facade.style.opacity = (1 - phase(p, 0.5, 0.7)).toFixed(3);
+
+        // Le passage du seuil : un court assombrissement
+        var s = p < 0.56 ? phase(p, 0.38, 0.56) : 1 - phase(p, 0.56, 0.76);
+        seuilNoir.style.opacity = (douce(s) * 0.7).toFixed(3);
+
+        // La salle apparaît et se pose
+        salle.style.opacity = phase(p, 0.5, 0.72).toFixed(3);
+        salle.style.transform = "scale(" + (1.16 - sortie(phase(p, 0.5, 1)) * 0.16).toFixed(4) + ")";
+
+        // Textes
+        var d = phase(p, 0.02, 0.24);
+        dehors.style.opacity = (1 - d).toFixed(3);
+        dehors.style.transform = "translateY(" + (-36 * d).toFixed(1) + "px)";
+        blocDehors.style.visibility = d >= 1 ? "hidden" : "";
+        var i = sortie(phase(p, 0.72, 0.92));
+        dedans.style.opacity = i.toFixed(3);
+        dedans.style.transform = "translateY(" + (18 * (1 - i)).toFixed(1) + "px)";
+        indice.style.opacity = (1 - phase(p, 0, 0.06)).toFixed(3);
+        indice.style.visibility = p > 0.06 ? "hidden" : "";
+      };
+
+      // Précharge la salle pour qu'elle soit prête au passage de la porte
+      var pre = new Image();
+      pre.src = salle.querySelector("img").src;
+
+      // Le lien « Entrez » fait défiler jusqu'à l'intérieur, pas jusqu'à la suite
+      indice.addEventListener("click", function (e) {
+        e.preventDefault();
+        var course = entree.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: entree.offsetTop + course * 0.92, behavior: "smooth" });
+      });
+    }
+  }
+
+  var enAttente = false;
+  function auDefilement() {
+    if (enAttente) return;
+    enAttente = true;
+    requestAnimationFrame(function () {
+      enAttente = false;
+      majEntree();
+      majHeader();
+    });
+  }
+  majEntree();
   majHeader();
-  window.addEventListener("scroll", majHeader, { passive: true });
+  window.addEventListener("scroll", auDefilement, { passive: true });
+  window.addEventListener("resize", auDefilement);
 
   var burger = document.querySelector(".burger");
   var nav = document.getElementById("nav");
@@ -41,7 +123,27 @@
   }
 
   /* ---------- Apparition douce des sections ---------- */
+  // Les listes [data-cascade] : chaque élément arrive un peu après le précédent
+  document.querySelectorAll("[data-cascade]").forEach(function (liste) {
+    Array.prototype.forEach.call(liste.children, function (el, n) {
+      el.classList.add("apparait");
+      el.style.setProperty("--i", Math.min(n, 8));
+    });
+  });
   var aAnimer = document.querySelectorAll(".apparait");
+  // Une image masquée par clip-path n'est jamais « visible » pour l'observateur :
+  // on observe donc son conteneur, qui transmet la classe.
+  document.querySelectorAll(".image-revele").forEach(function (img) {
+    var cadre = img.parentElement;
+    if ("IntersectionObserver" in window) {
+      var o = new IntersectionObserver(function (en) {
+        if (en[0].isIntersecting) { img.classList.add("visible"); o.disconnect(); }
+      }, { threshold: 0.15 });
+      o.observe(cadre);
+    } else {
+      img.classList.add("visible");
+    }
+  });
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entrees) {
       entrees.forEach(function (en) {
@@ -228,10 +330,19 @@
     filtres.forEach(function (b) {
       b.addEventListener("click", function () {
         var cat = b.getAttribute("data-filtre");
+        if (b.getAttribute("aria-pressed") === "true") return;
         filtres.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-        items.forEach(function (it) {
-          it.hidden = !(cat === "tout" || it.getAttribute("data-cat") === cat);
-        });
+        function appliquer() {
+          var n = 0;
+          items.forEach(function (it) {
+            it.hidden = !(cat === "tout" || it.getAttribute("data-cat") === cat);
+            if (!it.hidden) it.style.setProperty("--i", Math.min(n++, 8));
+          });
+          galerie.classList.remove("filtrage");
+        }
+        if (mouvementReduit) { appliquer(); return; }
+        galerie.classList.add("filtrage");
+        setTimeout(appliquer, 180);
       });
     });
 
@@ -241,17 +352,25 @@
     var courant = 0, dernierFocus = null;
 
     function visibles() { return items.filter(function (it) { return !it.hidden; }); }
-    function afficher(i) {
-      var liste = visibles();
-      courant = (i + liste.length) % liste.length;
-      var img = liste[courant].querySelector("img");
+    function poser(img) {
       lbImg.src = img.getAttribute("src");
       lbImg.alt = img.alt;
       lbLegende.textContent = img.alt;
     }
+    function afficher(i, direct) {
+      var liste = visibles();
+      courant = (i + liste.length) % liste.length;
+      var img = liste[courant].querySelector("img");
+      if (direct || mouvementReduit) { poser(img); return; }
+      lbImg.classList.add("change");
+      setTimeout(function () {
+        poser(img);
+        lbImg.classList.remove("change");
+      }, 160);
+    }
     function ouvrir(btn) {
       dernierFocus = btn;
-      afficher(visibles().indexOf(btn));
+      afficher(visibles().indexOf(btn), true);
       lb.classList.add("ouverte");
       document.body.style.overflow = "hidden";
       lb.querySelector(".lb-fermer").focus();
