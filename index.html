@@ -1,251 +1,224 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Brasserie du Sor · Restaurant à Soual, entre Castres et Revel</title>
-  <meta name="description" content="Brasserie de village à Soual (Tarn) : cuisine maison, produits du coin, formule du midi et grande terrasse sous les platanes. Réservez votre table en ligne.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script>document.documentElement.classList.add("js")</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Restaurant",
-    "name": "Brasserie du Sor",
-    "servesCuisine": ["Française", "Cuisine du Sud-Ouest"],
-    "priceRange": "€€",
-    "telephone": "+33563000000",
-    "address": { "@type": "PostalAddress", "streetAddress": "2 place de l'Église", "postalCode": "81580", "addressLocality": "Soual", "addressCountry": "FR" },
-    "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "12:00", "closes": "14:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "19:00", "closes": "22:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "14:30" }
-    ],
-    "acceptsReservations": "True"
-  }
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brasserie du Sor, restaurant à Soual (Tarn)</title>
+<meta name="description" content="Brasserie sur la place de l’Église, à Soual, entre Castres et Revel. Cuisine maison, formule du midi à 16,50 €, cassoulet le jeudi et le dimanche. Carte, horaires et réservation.">
+<link rel="canonical" href="https://vitrine-co.github.io/site-brasserie-du-sor/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Brasserie du Sor, à Soual">
+<meta property="og:description" content="Cuisine maison sur la place de l’Église. La carte, les horaires et la réservation.">
+<meta property="og:url" content="https://vitrine-co.github.io/site-brasserie-du-sor/">
+<meta property="og:image" content="https://vitrine-co.github.io/site-brasserie-du-sor/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8a1428">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Brasserie du Sor","description":"Restaurant fictif, site de démonstration.","url":"https://vitrine-co.github.io/site-brasserie-du-sor/","image":"https://vitrine-co.github.io/site-brasserie-du-sor/og-image.jpg","telephone":"+33563000000","email":"contact@brasseriedusor.fr","priceRange":"16 à 35 €","servesCuisine":"Cuisine du Sud-Ouest","acceptsReservations":"True","menu":"https://vitrine-co.github.io/site-brasserie-du-sor/#carte","address":{"@type":"PostalAddress","streetAddress":"2 place de l’Église","postalCode":"81580","addressLocality":"Soual","addressCountry":"FR"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"12:00","closes":"14:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"19:00","closes":"22:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"12:00","closes":"14:30"}]}
+</script>
 </head>
-<body class="page-accueil">
-
-<header class="header">
-  <div class="conteneur">
-    <a class="logo" href="index.html"><strong>Brasserie du Sor</strong><span>Soual · Tarn</span></a>
-    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
-      <span></span><span></span><span></span>
-    </button>
-    <nav id="nav" class="nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="index.html" aria-current="page">Accueil</a></li>
-        <li><a href="photos.html">Photos</a></li>
-        <li><a href="infos.html">Horaires &amp; accès</a></li>
-      </ul>
-      <a class="btn btn--brique" href="reservation.html">Réserver</a>
-    </nav>
-  </div>
-</header>
+<body>
+<a class="saut" href="#carte">Aller à la carte</a>
 
 <main>
-  <section class="entree" aria-label="Bienvenue à la Brasserie du Sor">
-    <div class="entree-scene">
-      <div class="entree-calque entree-facade"><img src="img/hero-terrasse.jpg" alt="La façade et la terrasse de la brasserie, un soir d'été" fetchpriority="high" width="2000" height="1333"></div>
-      <div class="entree-calque entree-salle" aria-hidden="true"><img src="img/entree-salle.jpg" alt="" width="2000" height="1333"></div>
-      <div class="entree-voile"></div>
-      <div class="entree-seuil"></div>
-
-      <div class="entree-texte entree-texte--dehors">
-        <div class="conteneur">
-          <div class="entree-contenu">
-            <p class="lieu">Place de l'Église · Soual</p>
-            <h1>Brasserie du Sor</h1>
-            <p class="sous-titre">Cuisine maison &amp; terrasse sous les platanes, depuis 1987.</p>
-            <div class="boutons">
-              <a class="btn btn--brique" href="reservation.html">Réserver une table</a>
-              <a class="btn btn--contour" href="infos.html">Voir nos horaires</a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="entree-texte entree-texte--dedans" aria-hidden="true">
-        <div class="conteneur">
-          <div class="entree-contenu">
-            <p class="lieu">Bienvenue</p>
-            <p class="entree-phrase">Installez-vous,<br>on s'occupe du reste.</p>
-          </div>
-        </div>
-      </div>
-
-      <a class="entree-indice" href="#suite"><span>Entrez</span><i aria-hidden="true"></i></a>
+<!-- Le set de table : la carte du jour, le plat, la formule -->
+<div class="feuille set" id="haut">
+  <div class="cadre">
+    <div class="rang">
+      <header class="tete">
+        <a class="nom" href="#haut">Brasserie du Sor</a>
+        <p class="statut" data-statut>Du mardi au dimanche midi</p>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Menu principal">
+          <a href="#carte">La carte</a>
+          <a href="#semaine">Plats et horaires</a>
+          <a href="#maison">La maison</a>
+          <a href="#venir">Venir</a>
+          <a class="tel" href="tel:+33563000000">05&nbsp;63&nbsp;00&nbsp;00&nbsp;00</a>
+        </nav>
+        <a class="btn" href="#reserver">Réserver une table</a>
+      </header>
     </div>
-  </section>
 
-  <div class="bandeau" id="suite">
-    <ul>
-      <li>Du mardi au dimanche midi</li>
-      <li>Formule du midi 16,50 €</li>
-      <li>Terrasse ombragée</li>
-    </ul>
-  </div>
+    <section class="milieu" aria-label="Brasserie du Sor">
+      <h1>Brasserie <br>du Sor</h1>
+      <p class="lieu">Cuisine maison sur la place de Soual</p>
+      <img src="img/entrecote-900.webp" srcset="img/entrecote-480.webp 480w, img/entrecote-900.webp 900w, img/entrecote-1400.webp 1400w" sizes="(max-width: 860px) 94vw, 36vw" width="900" height="698" alt="Entrecôte grillée et frites maison dans une grande assiette blanche" fetchpriority="high">
+    </section>
 
-  <section class="section">
-    <div class="conteneur deux-col">
-      <div class="image-revele"><img src="img/cuisine-chef.jpg" alt="Le chef émince des herbes fraîches en cuisine" loading="lazy" width="1400" height="933"></div>
-      <div class="apparait">
-        <h2>La maison</h2>
-        <p>Les Durand ont repris le café de la place en 1987. À l'époque, il y avait trois tables et un baby-foot. Aujourd'hui c'est Julien, le fils, qui tient les fourneaux, et Martine est toujours en salle le midi.</p>
-        <p>On travaille avec les gens du coin : la viande vient de la boucherie Cabrol à Soual, les légumes du marché de Castres le samedi, le pain de chez Roques. Tout est fait ici, frites comprises.</p>
-        <p>Le midi, ce sont surtout des habitués et des gens qui travaillent dans la zone. Le soir et le dimanche, on vient en famille ou entre amis.</p>
-        <p class="signature">Martine &amp; Julien Durand</p>
-      </div>
-    </div>
-  </section>
+    <section class="volet jour" aria-labelledby="t-jour">
+      <h2 id="t-jour">À la carte</h2>
+      <ul class="plats">
+        <li><b>Salade de gésiers confits</b><em>12&nbsp;€</em><span>Croûtons à l’ail, noix</span></li>
+        <li><b>Saucisse de Lacaune</b><em>16&nbsp;€</em><span>Aligot ou frites maison</span></li>
+        <li><b>Entrecôte frites</b><em>24&nbsp;€</em><span>300 g, beurre persillé</span></li>
+        <li data-cassoulet><b>Cassoulet de la maison</b><em>22&nbsp;€</em><span>Le jeudi et le dimanche</span></li>
+        <li><b>Magret de canard</b><em>21&nbsp;€</em><span>Sauce au poivre, pommes sautées</span></li>
+        <li><b>Croustade aux pommes</b><em>7,50&nbsp;€</em><span>Armagnac, glace vanille</span></li>
+      </ul>
+      <a class="lien" href="#carte">Voir toute la carte</a>
+    </section>
 
-  <section class="section section--sable" id="ardoise">
-    <div class="conteneur">
-      <div class="titre-section">
-        <span class="surtitre">Cette semaine</span>
-        <h2>À l'ardoise</h2>
-        <p>La carte change avec le marché. Voici ce qu'on sert en ce moment.</p>
-      </div>
-      <div class="ardoise">
-        <div class="formule apparait">
-          <strong>Formule du midi · 16,50 €</strong><br>
-          Entrée + plat ou plat + dessert, du mardi au vendredi. Café offert.
-        </div>
-        <ul data-cascade>
-          <li>
-            <div class="ligne"><span class="nom">Salade de gésiers confits</span><span class="points"></span><span class="prix">12 €</span></div>
-            <div class="detail">Croûtons à l'ail, noix, vinaigrette à l'huile de noix</div>
-          </li>
-          <li>
-            <div class="ligne"><span class="nom">Saucisse de Lacaune grillée</span><span class="points"></span><span class="prix">16 €</span></div>
-            <div class="detail">Aligot ou frites maison</div>
-          </li>
-          <li>
-            <div class="ligne"><span class="nom">Cassoulet de la maison</span><span class="points"></span><span class="prix">22 €</span></div>
-            <div class="detail">Le jeudi et le dimanche. Confit de canard, saucisse, couenne</div>
-          </li>
-          <li>
-            <div class="ligne"><span class="nom">Magret de canard du Tarn</span><span class="points"></span><span class="prix">21 €</span></div>
-            <div class="detail">Sauce au poivre, pommes sautées à la graisse de canard</div>
-          </li>
-          <li>
-            <div class="ligne"><span class="nom">Tartare de bœuf au couteau</span><span class="points"></span><span class="prix">18 €</span></div>
-            <div class="detail">Préparé ou à préparer vous-même, frites et salade</div>
-          </li>
-          <li>
-            <div class="ligne"><span class="nom">Croustade aux pommes</span><span class="points"></span><span class="prix">7,50 €</span></div>
-            <div class="detail">Pâte fine, pommes, armagnac, boule de glace vanille</div>
-          </li>
-        </ul>
-        <p class="note">Allergènes : demandez-nous, on vous dira tout.</p>
-      </div>
-    </div>
-  </section>
+    <section class="volet formule" aria-labelledby="t-formule">
+      <h2 id="t-formule">La formule du midi, 16,50&nbsp;€</h2>
+      <p>Entrée et plat du jour, ou plat du jour et dessert. Du mardi au vendredi, café offert.</p>
+      <p class="pj" data-plat-du-jour hidden><span></span><b></b></p>
+      <img src="img/cuisine-480.webp" srcset="img/cuisine-480.webp 480w, img/cuisine-1000.webp 1000w" sizes="(max-width: 860px) 90vw, 28vw" width="480" height="612" alt="Un cuisinier émince des légumes sur une planche" loading="lazy">
+      <a class="lien" href="#semaine">Les plats du jour de la semaine</a>
+    </section>
 
-  <section class="section section--bleu">
-    <div class="conteneur">
-      <div class="services" data-cascade>
-        <div>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="14" r="9"/><path d="M24 23v18M16 41h16M15 14h18"/></svg>
-          <h3>Terrasse</h3>
-          <p>60 places à l'ombre des platanes, sur la place.</p>
-        </div>
-        <div>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h24v6a12 12 0 0 1-24 0v-6zM8 22h32M20 12c0-3 3-3 3-6M27 12c0-3 3-3 3-6"/></svg>
-          <h3>Fait maison</h3>
-          <p>Des frites au dessert, tout sort de notre cuisine.</p>
-        </div>
-        <div>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="5"/><circle cx="31" cy="16" r="5"/><path d="M8 38c0-6 4-11 9-11s9 5 9 11M22 38c0-6 4-11 9-11s9 5 9 11"/></svg>
-          <h3>Groupes &amp; familles</h3>
-          <p>Salle du fond jusqu'à 35 personnes, menus sur demande.</p>
-        </div>
-        <div>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="22" rx="1"/><path d="M18 40h12M24 32v8"/><ellipse cx="24" cy="21" rx="7" ry="4.5"/><path d="M20 21h8"/></svg>
-          <h3>Les matchs du CO</h3>
-          <p>Le Castres Olympique sur grand écran, en salle.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="conteneur">
-      <div class="titre-section">
-        <span class="surtitre">Ils en parlent</span>
-        <h2>Avis clients</h2>
-      </div>
-      <div class="avis-entete">
-        <span class="note-google">4,6</span>
-        <div><span class="etoiles" aria-hidden="true">★★★★★</span><br><small>Note et avis d'exemple · restaurant fictif</small></div>
-      </div>
-      <div class="avis" data-cascade>
-        <blockquote>
-          <p>« On y mange le midi avec les collègues deux fois par semaine. Formule copieuse, service rapide, et Martine connaît tout le monde. »</p>
-          <cite>Sébastien R. · Castres</cite>
-        </blockquote>
-        <blockquote>
-          <p>« Le cassoulet du dimanche vaut le détour, vraiment. Terrasse très agréable l'été. Pensez à réserver, c'est vite plein. »</p>
-          <cite>Claire M. · Toulouse</cite>
-        </blockquote>
-        <blockquote>
-          <p>« Venus pour le match du CO, on est restés pour le magret. Ambiance sympa, prix corrects. »</p>
-          <cite>Thierry B. · Revel</cite>
-        </blockquote>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--sable appel">
-    <div class="conteneur apparait">
-      <h2>Une table pour ce midi ?</h2>
-      <p>Réservez en ligne en deux minutes ou appelez-nous au <a href="tel:+33563000000">05 63 00 00 00</a>.</p>
-      <a class="btn btn--brique" href="reservation.html">Réserver une table</a>
-    </div>
-  </section>
-</main>
-
-<footer class="footer">
-  <div class="conteneur">
-    <div class="colonnes">
-      <div>
-        <h3>Brasserie du Sor</h3>
-        <p>2 place de l'Église<br>81580 Soual</p>
-        <p><a href="tel:+33563000000">05 63 00 00 00</a><br><a href="mailto:contact@brasseriedusor.fr">contact@brasseriedusor.fr</a></p>
-      </div>
-      <div>
-        <h3>Horaires</h3>
-        <ul>
-          <li>Mardi au samedi : 12h–14h · 19h–22h</li>
-          <li>Dimanche : 12h–14h30</li>
-          <li>Lundi : fermé</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Suivez-nous</h3>
-        <p>L'ardoise de la semaine et les soirs de match.</p>
-        <div class="reseaux">
-          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        </div>
-      </div>
-    </div>
-    <div class="bas">
-      <span>© 2026 Brasserie du Sor · <a href="#">Mentions légales</a></span>
-      <span>Restaurant fictif, site de démonstration.</span>
+    <div class="pied-set">
+      <p><b>2 place de l’Église, Soual</b>Parking gratuit derrière la mairie</p>
+      <p><b>Du mardi au dimanche midi</b>12&nbsp;h à 14&nbsp;h, 19&nbsp;h à 22&nbsp;h</p>
+      <p><b>60 places en terrasse</b>Une partie est couverte</p>
     </div>
   </div>
-</footer>
-
-<div class="barre-mobile">
-  <a class="btn btn--bleu" href="tel:+33563000000">Appeler</a>
-  <a class="btn btn--brique" href="reservation.html">Réserver</a>
 </div>
 
-<script src="main.js?v=4"></script>
+<!-- La carte complète -->
+<section class="feuille carte" id="carte" aria-labelledby="t-carte">
+  <div class="cadre">
+    <div class="titre"><h2 id="t-carte">La carte</h2><p>Elle change avec le marché. Les frites, les sauces et les desserts sont faits ici.</p></div>
+    <div class="col">
+      <h3>Entrées</h3>
+      <ul class="plats">
+        <li><b>Œufs mayonnaise</b><em>5,50&nbsp;€</em></li>
+        <li><b>Soupe du marché</b><em>7&nbsp;€</em><span>D’octobre à mars</span></li>
+        <li><b>Terrine de campagne</b><em>8,50&nbsp;€</em><span>Cornichons, pain grillé</span></li>
+        <li><b>Salade de gésiers confits</b><em>12&nbsp;€</em><span>Croûtons à l’ail, noix</span></li>
+      </ul>
+      <h3>Desserts</h3>
+      <ul class="plats">
+        <li><b>Crème caramel</b><em>5,50&nbsp;€</em></li>
+        <li><b>Tarte aux pommes de Martine</b><em>6,50&nbsp;€</em></li>
+        <li><b>Croustade aux pommes</b><em>7,50&nbsp;€</em><span>Armagnac, glace vanille</span></li>
+        <li><b>Fromages du Tarn</b><em>8&nbsp;€</em><span>Trois morceaux, confiture</span></li>
+      </ul>
+      <img class="bas" src="img/poulet-480.webp" srcset="img/poulet-480.webp 480w, img/poulet-900.webp 900w" sizes="(max-width: 860px) 90vw, 28vw" width="480" height="424" alt="Un poulet rôti entier dans sa cocotte" loading="lazy">
+    </div>
+    <div class="col large">
+      <h3>Plats</h3>
+      <ul class="plats">
+        <li><b>Grande salade du marché</b><em>14&nbsp;€</em><span>Légumes rôtis, œuf mollet, fromage de chèvre. Sans viande</span></li>
+        <li><b>Saucisse de Lacaune grillée</b><em>16&nbsp;€</em><span>Aligot ou frites maison</span></li>
+        <li><b>Poulet rôti du dimanche</b><em>16&nbsp;€</em><span>Une cuisse ou une aile, jus et pommes grenaille</span></li>
+        <li><b>Tartare de bœuf au couteau</b><em>18&nbsp;€</em><span>Préparé ou à préparer vous-même, frites et salade</span></li>
+        <li><b>Truite de la Montagne noire</b><em>19&nbsp;€</em><span>Beurre, amandes, pommes vapeur</span></li>
+        <li><b>Magret de canard</b><em>21&nbsp;€</em><span>Sauce au poivre, pommes sautées à la graisse de canard</span></li>
+        <li><b>Cassoulet de la maison</b><em>22&nbsp;€</em><span>Confit de canard, saucisse, couenne. Le jeudi et le dimanche</span></li>
+        <li><b>Entrecôte frites</b><em>24&nbsp;€</em><span>300 g, beurre persillé</span></li>
+      </ul>
+      <p class="note"><b>Menu enfant, 9,50&nbsp;€.</b> Saucisse ou poulet, frites, une boule de glace, sirop.</p>
+    </div>
+    <div class="col">
+      <img src="img/tarte-480.webp" srcset="img/tarte-480.webp 480w, img/tarte-900.webp 900w" sizes="(max-width: 860px) 90vw, 28vw" width="480" height="426" alt="Une part de tarte aux pommes sur une assiette à dessert" loading="lazy">
+      <h3>À boire</h3>
+      <ul class="plats">
+        <li><b>Café</b><em>1,70&nbsp;€</em></li>
+        <li><b>Demi pression</b><em>3,20&nbsp;€</em></li>
+        <li><b>Verre de gaillac</b><em>4&nbsp;€</em><span>Rouge, blanc sec ou doux</span></li>
+        <li><b>Pichet de gaillac, 50 cl</b><em>11&nbsp;€</em></li>
+      </ul>
+      <p class="note">Viandes d’origine France. La liste des allergènes est disponible en salle, ou par téléphone avant de venir. Prix service compris.</p>
+    </div>
+  </div>
+</section>
+
+<img class="bande" src="img/tablee-1300.webp" srcset="img/tablee-700.webp 700w, img/tablee-1300.webp 1300w, img/tablee-2100.webp 2100w" sizes="100vw" width="1300" height="737" alt="Une grande tablée d’amis déjeune sur la terrasse couverte" loading="lazy">
+
+<!-- La semaine : plat du jour et horaires dans un seul tableau, lu aussi par le script -->
+<section class="feuille semaine" id="semaine" aria-labelledby="t-semaine">
+  <div class="cadre">
+    <div class="titre"><h2 id="t-semaine">La semaine</h2><p>Le plat du jour est à 12,50&nbsp;€, ou compris dans la formule à 16,50&nbsp;€. Le bar ouvre à 9&nbsp;h du mardi au samedi, pour le café.</p></div>
+    <table>
+      <thead><tr><th scope="col">Jour</th><th scope="col">En cuisine</th><th scope="col">Midi</th><th scope="col">Soir</th><th scope="col"><span class="cache">Réserver</span></th></tr></thead>
+      <tbody>
+        <tr data-jour="1"><th scope="row">Lundi</th><td class="plat">On se repose</td><td colspan="2">Fermé</td><td></td></tr>
+        <tr data-jour="2" data-plat="Blanquette de veau"><th scope="row">Mardi</th><td class="plat">Blanquette de veau</td><td>12&nbsp;h à 14&nbsp;h</td><td>19&nbsp;h à 22&nbsp;h</td><td><a href="#reserver">Réserver mardi</a></td></tr>
+        <tr data-jour="3" data-plat="Petit salé aux lentilles"><th scope="row">Mercredi</th><td class="plat">Petit salé aux lentilles</td><td>12&nbsp;h à 14&nbsp;h</td><td>19&nbsp;h à 22&nbsp;h</td><td><a href="#reserver">Réserver mercredi</a></td></tr>
+        <tr data-jour="4" data-plat="Joue de bœuf au gaillac"><th scope="row">Jeudi</th><td class="plat">Joue de bœuf au gaillac<small>Et le cassoulet, à la carte</small></td><td>12&nbsp;h à 14&nbsp;h</td><td>19&nbsp;h à 22&nbsp;h</td><td><a href="#reserver">Réserver jeudi</a></td></tr>
+        <tr data-jour="5" data-plat="Brandade de morue"><th scope="row">Vendredi</th><td class="plat">Brandade de morue</td><td>12&nbsp;h à 14&nbsp;h</td><td>19&nbsp;h à 22&nbsp;h</td><td><a href="#reserver">Réserver vendredi</a></td></tr>
+        <tr data-jour="6"><th scope="row">Samedi</th><td class="plat">Toute la carte</td><td>12&nbsp;h à 14&nbsp;h</td><td>19&nbsp;h à 22&nbsp;h</td><td><a href="#reserver">Réserver samedi</a></td></tr>
+        <tr data-jour="0"><th scope="row">Dimanche</th><td class="plat">Cassoulet et poulet rôti<small>À la carte, réservez avant samedi soir</small></td><td>12&nbsp;h à 14&nbsp;h&nbsp;30</td><td>Fermé</td><td><a href="#reserver">Réserver dimanche</a></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Congés du 18 au 31 janvier. Fermé le 25 décembre et le 1<sup>er</sup> janvier.</p>
+  </div>
+</section>
+
+<!-- La maison, posée directement sur la table -->
+<section class="maison" id="maison" aria-labelledby="t-maison">
+  <img src="img/salle-1400.webp" srcset="img/salle-600.webp 600w, img/salle-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 56vw" width="1400" height="1255" alt="La salle avant le service : nappes blanches, serviettes pliées et chaises en bois" loading="lazy">
+  <div>
+    <h2 id="t-maison">Chez les Durand depuis 1987</h2>
+    <p>Quand Martine et son mari ont repris le café de la place, il y avait trois tables et un baby-foot. Aujourd’hui leur fils Julien est aux fourneaux, et Martine est toujours en salle le midi.</p>
+    <p>La viande vient de la boucherie Cabrol, à Soual. Les légumes, du marché de Castres le samedi. Le pain, de chez Roques.</p>
+    <dl>
+      <div><dt>En famille ou entre collègues</dt><dd>La salle du fond accueille jusqu’à 35 personnes, avec un menu préparé ensemble.</dd></div>
+      <div><dt>Les soirs de match</dt><dd>Le Castres Olympique passe sur grand écran, côté bar. Réservez tôt.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Comme sur les vrais sets : un petit jeu en attendant le plat -->
+<section class="feuille jeu" aria-labelledby="t-jeu">
+  <div class="cadre">
+    <div class="titre"><h2 id="t-jeu">En attendant le plat</h2><p>Trois questions sur le pays. Pas de cadeau à gagner, mais Martine connaît les réponses.</p></div>
+    <fieldset data-bonne="b" data-suite="Le Sor passe à Soual, puis rejoint l’Agout un peu plus au nord."><legend>Où se jette le Sor, la rivière qui nous donne son nom ?</legend>
+      <button type="button" value="a">Dans la Garonne</button><button type="button" value="b">Dans l’Agout</button><button type="button" value="c">Dans l’Aude</button><p role="status"></p></fieldset>
+    <fieldset data-bonne="c" data-suite="Riquet a fait creuser le lac au XVIIᵉ siècle pour alimenter le canal du Midi."><legend>À quoi sert le lac de Saint-Ferréol, près de Revel ?</legend>
+      <button type="button" value="a">À élever des truites</button><button type="button" value="b">À arroser le maïs</button><button type="button" value="c">À remplir un canal</button><p role="status"></p></fieldset>
+    <fieldset data-bonne="a" data-suite="Le Sidobre est un grand plateau de granit, à l’est de Castres."><legend>Que sort-on des carrières du Sidobre ?</legend>
+      <button type="button" value="a">Du granit</button><button type="button" value="b">Du marbre</button><button type="button" value="c">De l’ardoise</button><p role="status"></p></fieldset>
+  </div>
+</section>
+
+<!-- Réservation. Ajouter data-endpoint="https://formspree.io/f/…" au formulaire pour recevoir les demandes. -->
+<section class="feuille reserver" id="reserver" aria-labelledby="t-reserver">
+  <div class="cadre">
+    <form id="resa" novalidate>
+      <h2 id="t-reserver">Réserver une table</h2>
+      <p class="intro">On vous rappelle dans la journée pour confirmer. Pour ce midi ou ce soir, appelez plutôt.</p>
+      <div class="ch"><label for="date">Quel jour ?</label><input type="date" id="date" name="date" required><p class="err" id="e-date"></p></div>
+      <div class="ch"><label for="couverts">Combien serez-vous ?</label><select id="couverts" name="couverts"><option value="1">1 personne</option><option value="2" selected>2 personnes</option><option>3 personnes</option><option>4 personnes</option><option>5 personnes</option><option>6 personnes</option><option>7 personnes</option><option>8 personnes</option><option>9 personnes</option><option>10 personnes</option><option>11 personnes</option><option>12 personnes</option></select></div>
+      <fieldset class="ch tout heures"><legend>À quelle heure ?</legend><div id="heures"><p>Choisissez d’abord un jour.</p></div><p class="err" id="e-heure"></p></fieldset>
+      <div class="ch"><label for="nomc">Votre nom</label><input id="nomc" name="nom" autocomplete="name" required><p class="err" id="e-nom"></p></div>
+      <div class="ch"><label for="telc">Votre téléphone</label><input id="telc" name="telephone" type="tel" autocomplete="tel" required><p class="err" id="e-telephone"></p></div>
+      <div class="ch tout"><label for="mot">Un mot pour la cuisine ou la salle (facultatif)</label><textarea id="mot" name="message" rows="3" placeholder="Allergie, chaise haute, terrasse, anniversaire"></textarea></div>
+      <input class="piege" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="tout envoi"><button class="btn" type="submit">Demander cette table</button><small>Votre numéro sert seulement à confirmer la table. <a href="mentions-legales.html#donnees">Vos données</a></small></div>
+      <p class="tout retour" id="retour" role="status" tabindex="-1"></p>
+    </form>
+    <div class="venir" id="venir">
+      <h2>Venir</h2>
+      <a class="gros" href="tel:+33563000000">05&nbsp;63&nbsp;00&nbsp;00&nbsp;00</a>
+      <p class="statut" data-statut></p>
+      <p><b>2 place de l’Église, 81580 Soual</b><br>À un quart d’heure de Castres et de Revel. Parking gratuit sur la place et derrière la mairie.</p>
+      <p><a class="lien" href="https://www.google.com/maps/dir/?api=1&amp;destination=Place+de+l%27%C3%89glise+81580+Soual">Ouvrir l’itinéraire</a></p>
+      <ul>
+        <li><b>Groupes.</b> À plus de 12, appelez-nous.</li>
+        <li><b>Retard.</b> On garde votre table 15 minutes.</li>
+        <li><b>Accès.</b> Salle et toilettes de plain-pied.</li>
+        <li><b>Chiens.</b> Bienvenus en terrasse.</li>
+        <li><b>Paiement.</b> Carte, espèces, chèques, titres-restaurant.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="nom">Brasserie du Sor</p>
+  <p>2 place de l’Église, 81580 Soual<br><a href="tel:+33563000000">05&nbsp;63&nbsp;00&nbsp;00&nbsp;00</a><br><a href="mailto:contact@brasseriedusor.fr">contact@brasseriedusor.fr</a></p>
+  <p>Site de démonstration : ce restaurant, sa carte et ses prix sont fictifs.<br><a href="mentions-legales.html">Mentions légales</a><br>Site réalisé par <a href="https://vitrine-co.github.io/Hub/">Vitrine &amp; Co</a></p>
+</footer>
+
+<div class="barre"><a href="tel:+33563000000">Appeler</a><a href="#reserver">Réserver</a></div>
+<script src="js/main.js" defer></script>
 </body>
 </html>
