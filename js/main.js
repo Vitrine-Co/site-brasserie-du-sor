@@ -30,7 +30,8 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   if (!t) return;
   const service = en || apres;
   t.textContent = !service ? (dans === 1 ? "À la carte demain" : "À la carte") : service[0] < 900 ? "Ce midi" : "Ce soir";
-  if ([0, 4].includes(jour.getDay())) $("[data-cassoulet]").classList.add("servi"), $("[data-cassoulet] span").textContent = dans ? `Il y en a ${dans === 1 ? "demain" : JOURS[jour.getDay()]}` : "Il y en a aujourd’hui";
+  if (dans < 2 && ![0, 4].includes(jour.getDay())) { $("[data-cassoulet]").hidden = true; $("[data-autre]").hidden = false; }
+  else if ([0, 4].includes(jour.getDay())) $("[data-cassoulet]").classList.add("servi"), $("[data-cassoulet] span").textContent = dans ? `Il y en a ${dans === 1 ? "demain" : JOURS[jour.getDay()]}` : "Il y en a aujourd’hui";
 
   // Prochain midi avec un plat du jour
   let d = now, n = 0;
@@ -42,6 +43,8 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
 
   const tr = $(`[data-jour="${now.getDay()}"]`);
   tr.classList.add("auj");
+  const a = $("td a", tr);
+  if (a) { a.textContent = "Appeler pour ce jour"; a.href = "tel:+33563000000"; a.dataset.tel = ""; }
   $("th", tr).insertAdjacentHTML("beforeend", "<small>Aujourd’hui</small>");
 })();
 
@@ -78,8 +81,8 @@ $$(".jeu fieldset").forEach((f) => f.addEventListener("click", (e) => {
 
   // Un créneau tous les quarts d'heure, jusqu'à 30 ou 45 minutes avant la fin du service
   const creneaux = (d) => {
-    const now = ici(), limite = iso(d) === iso(now) ? now.getHours() * 60 + now.getMinutes() + 30 : 0;
-    return services(d).map(([a, b]) => { const t = []; for (let x = a; x <= b - (a > 900 ? 45 : 30); x += 15) if (x >= limite) t.push(x); return [a > 900 ? "Le soir" : "Le midi", t]; }).filter((s) => s[1].length);
+    if (iso(d) === iso(ici())) return []; // le jour même, on prend les tables par téléphone
+    return services(d).map(([a, b]) => { const t = []; for (let x = a; x <= b - (a > 900 ? 45 : 30); x += 15) t.push(x); return [a > 900 ? "Le soir" : "Le midi", t]; }).filter((s) => s[1].length);
   };
   const erreurDate = () => {
     const d = jour();
@@ -88,7 +91,7 @@ $$(".jeu fieldset").forEach((f) => f.addEventListener("click", (e) => {
     if (f.date.value > f.date.max) return "On prend les réservations trois mois à l’avance.";
     if (conge(d)) return "Nous sommes en congés ce jour-là.";
     if (d.getDay() === 1) return "Nous sommes fermés le lundi.";
-    if (!creneaux(d).length) return "Il est trop tard pour réserver en ligne ce jour-là. Appelez-nous.";
+    if (!creneaux(d).length) return "Pour aujourd’hui, appelez le 05 63 00 00 00.";
     return "";
   };
   const heures = () => {
@@ -112,7 +115,7 @@ $$(".jeu fieldset").forEach((f) => f.addEventListener("click", (e) => {
   f.addEventListener("input", (e) => { const n = e.target.name; if (n === "heure" || (regles[n] && n !== "date" && e.target.getAttribute("aria-invalid"))) dit(n, regles[n]()); });
 
   // « Réserver jeudi », dans le tableau de la semaine : le prochain jeudi ouvert
-  $$(".semaine td a").forEach((a) => a.addEventListener("click", () => {
+  $$(".semaine td a:not([data-tel])").forEach((a) => a.addEventListener("click", () => {
     const j = Number(a.closest("tr").dataset.jour);
     let d = ici(), n = 0;
     while ((d.getDay() !== j || !creneaux(d).length) && n < 60) d = plus(ici(), ++n);
