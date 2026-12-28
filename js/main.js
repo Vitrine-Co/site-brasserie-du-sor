@@ -23,7 +23,7 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   else {
     do { jour = plus(now, ++dans); } while (!services(jour).length && dans < 30);
     const quand = dans === 1 ? "demain" : dans < 7 ? JOURS[jour.getDay()] : "le " + jour.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
-    texte = `Fermé, rouvre ${quand} à ${h(services(jour)[0][0])}`;
+    texte = `Fermé, rouvre ${quand} à ${jour.getDay() ? "9 h" : "12 h"}`;
   }
   $$("[data-statut]").forEach((e) => { e.textContent = texte; e.classList.toggle("ouvert", ouvert); });
 
@@ -109,10 +109,10 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   f.date.min = iso(ici());
   f.date.max = iso(plus(ici(), 90));
 
-  // Un créneau tous les quarts d'heure, jusqu'à 30 ou 45 minutes avant la fin du service
+  // Un créneau toutes les demi-heures, jusqu'à 30 ou 45 minutes avant la fin du service
   const creneaux = (d) => {
     if (iso(d) === iso(ici())) return []; // le jour même, on prend les tables par téléphone
-    return services(d).map(([a, b]) => { const t = []; for (let x = a; x <= b - (a > 900 ? 45 : 30); x += 15) t.push(x); return [a > 900 ? "Le soir" : "Le midi", t]; }).filter((s) => s[1].length);
+    return services(d).map(([a, b]) => { const t = []; for (let x = a; x <= b - (a > 900 ? 45 : 30); x += 30) t.push(x); return [a > 900 ? "Le soir" : "Le midi", t]; }).filter((s) => s[1].length);
   };
   const erreurDate = () => {
     const d = jour();
