@@ -18,7 +18,8 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   let texte, ouvert = false, jour = now, dans = 0;
   const en = s.find((x) => min >= x[0] && min < x[1]), apres = s.find((x) => min < x[0]);
   if (en) { ouvert = true; texte = `Ouvert, jusqu’à ${h(en[1])}`; }
-  else if (apres) texte = `Fermé, ouvre à ${h(apres[0])}`;
+  else if (apres && now.getDay() && min >= 540) { ouvert = true; texte = `Bar ouvert, cuisine à ${h(apres[0])}`; }
+  else if (apres) texte = `Fermé, ouvre à ${h(now.getDay() ? 540 : apres[0])}`;
   else {
     do { jour = plus(now, ++dans); } while (!services(jour).length && dans < 30);
     const quand = dans === 1 ? "demain" : dans < 7 ? JOURS[jour.getDay()] : "le " + jour.toLocaleDateString("fr-FR", { day: "numeric", month: "long" });
@@ -44,7 +45,7 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   const tr = $(`[data-jour="${now.getDay()}"]`);
   tr.classList.add("auj");
   const a = $("td a", tr);
-  if (a) { a.textContent = "Appeler pour ce jour"; a.href = "tel:+33563000000"; a.dataset.tel = ""; }
+  if (a && service) { a.textContent = "Appeler pour ce jour"; a.href = "tel:+33563000000"; a.dataset.tel = ""; }
   $("th", tr).insertAdjacentHTML("beforeend", "<small>Aujourd’hui</small>");
 })();
 
@@ -59,14 +60,43 @@ const plat = (d) => $(`[data-jour="${d.getDay()}"]`)?.dataset.plat;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("ouvert")) { ouvre(false); menu.focus(); } });
 })();
 
-/* Le jeu du set */
-$$(".jeu fieldset").forEach((f) => f.addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (!b || $(".juste", f)) return;
-  const juste = b.value === f.dataset.bonne;
-  b.classList.add(juste ? "juste" : "faux");
-  $("p", f).textContent = juste ? "Bravo. " + f.dataset.suite : "Raté, essayez encore.";
-}));
+/* Le jeu du set : première lettre, puis dernière lettre */
+(() => {
+  const g = $(".grille");
+  if (!g) return;
+  const L = [...g.children], N = 10, mots = $$("[data-mot]");
+  let debut = null;
+  L[0].tabIndex = 0;
+  const va = (i) => { L.forEach((b) => { b.tabIndex = -1; }); L[i].tabIndex = 0; L[i].focus(); };
+  g.addEventListener("keydown", (e) => {
+    const i = L.indexOf(e.target), n = { ArrowRight: i % N < N - 1 ? i + 1 : i, ArrowLeft: i % N ? i - 1 : i, ArrowDown: i + N < L.length ? i + N : i, ArrowUp: i >= N ? i - N : i }[e.key];
+    if (n !== undefined) { e.preventDefault(); va(n); }
+  });
+  g.addEventListener("click", (e) => {
+    const i = L.indexOf(e.target);
+    if (i < 0) return;
+    if (debut === null) { debut = i; L[i].classList.add("debut"); return; }
+    const x = (i % N) - (debut % N), y = Math.floor(i / N) - Math.floor(debut / N), n = Math.max(Math.abs(x), Math.abs(y));
+    L[debut].classList.remove("debut");
+    if (n && (!x || !y || Math.abs(x) === Math.abs(y))) {
+      const cases = Array.from({ length: n + 1 }, (_, k) => L[debut + k * (Math.sign(x) + N * Math.sign(y))]);
+      const lu = cases.map((c) => c.textContent).join(""), inverse = [...lu].reverse().join("");
+      const li = mots.find((m) => [lu, inverse].includes(m.dataset.mot) && !m.classList.contains("trouve"));
+      if (li) {
+        cases.forEach((c) => c.classList.add("trouve"));
+        li.classList.add("trouve");
+        $("span", li).hidden = false;
+        const reste = mots.filter((m) => !m.classList.contains("trouve")).length;
+        $(".fini").textContent = reste ? `${li.firstChild.textContent}, trouvé.` : "Tous trouvés. Le plat arrive.";
+        debut = null;
+        return;
+      }
+    }
+    // Pas un mot : la lettre touchée devient le nouveau départ
+    debut = i === debut ? null : i;
+    if (debut !== null) L[i].classList.add("debut");
+  });
+})();
 
 /* Réservation. Sans data-endpoint, rien n'est envoyé et le message le dit. */
 (() => {

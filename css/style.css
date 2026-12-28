@@ -83,7 +83,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .carte .cadre { display: grid; grid-template-columns: 1fr 1.24fr 1fr; }
 .col { padding: 30px 28px 34px; min-width: 0; }
 .col + .col { border-left: 2px solid var(--rouge); }
-.col .plats + h3 { margin-top: 38px; }
+.deux > div + div { margin-top: 38px; }
 .col .note { margin-top: 20px; }
 .col img { width: calc(100% + 56px); max-width: none; margin: -30px -28px 28px; }
 .col { display: flex; flex-direction: column; }
@@ -93,7 +93,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .large .plats b { font: 400 23px/1.2 var(--titre); }
 .large .plats em { font-size: 23px; }
 
-.bande { width: 100%; height: min(78vh, 760px); object-fit: cover; object-position: 50% 60%; }
+.bande { width: 100%; height: min(54vh, 560px); object-fit: cover; object-position: 50% 60%; }
 
 /* La semaine, écrite directement sur la table */
 .semaine { color: #fff; padding: 44px 0 30px; }
@@ -120,20 +120,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .maison > div { padding: 56px clamp(28px, 5vw, 84px); max-width: 700px; }
 .maison h2 { font-size: clamp(40px, 4.8vw, 70px); line-height: .98; letter-spacing: -.03em; margin-bottom: 26px; }
 .maison p { font-size: 19px; margin-bottom: 16px; }
+.maison blockquote { margin: 26px 0; font: 400 25px/1.3 var(--titre); color: var(--rouge); }
+.maison cite { display: block; margin-top: 8px; font: 600 16px Figtree, sans-serif; color: var(--encre); }
 .maison dl { margin-top: 30px; }
 .maison dl div { border-top: 1px solid var(--filet); padding: 16px 0; }
 .maison dt { color: var(--rouge); font: 400 24px/1.2 var(--titre); margin-bottom: 4px; }
 
-/* Le jeu du set */
-.jeu .cadre { display: grid; grid-template-columns: repeat(3, 1fr); }
-.jeu fieldset { border: 0; padding: 28px 28px 30px; min-width: 0; }
-.jeu fieldset + fieldset { border-left: 2px solid var(--rouge); }
-.jeu legend { float: left; width: 100%; min-height: 3.4em; padding: 0; font: 400 24px/1.2 var(--titre); color: var(--rouge); margin-bottom: 14px; }
-.jeu button { clear: both; display: block; width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--rouge); background: #fff; font-weight: 600; cursor: pointer; }
-.jeu button:hover { background: var(--pale); }
-.jeu button.juste { background: var(--rouge); color: #fff; }
-.jeu button.faux { color: var(--doux); border-color: var(--filet); text-decoration: line-through; }
-.jeu fieldset p { min-height: 3em; margin-top: 12px; }
+/* Le jeu du set : des mots mêlés */
+.jeu .cadre { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.grille { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); align-content: center; padding: 26px; border-right: 2px solid var(--rouge); }
+.grille button { aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; background: none; color: var(--rouge); font: 400 clamp(20px, 2.5vw, 36px)/1 var(--titre); cursor: pointer; }
+.grille button:hover { background: var(--pale); }
+.grille .trouve { background: var(--filet); }
+.grille .debut, .grille .debut:hover { background: var(--rouge); color: #fff; }
+.regle { padding: 38px 34px; }
+.regle h2 { font-size: clamp(40px, 4.8vw, 70px); line-height: .96; letter-spacing: -.03em; margin-bottom: 18px; }
+.regle > p { font-size: 18px; }
+.regle ul { margin: 22px 0 14px; }
+.regle li { padding: 10px 0; border-top: 1px solid var(--filet); }
+.regle b { font: 400 24px/1.2 var(--titre); color: var(--rouge); }
+.regle .trouve b { text-decoration: line-through; text-decoration-thickness: 2px; }
+.regle span { display: block; font-size: 16px; }
+.regle span[hidden] { display: none; }
+.regle .fini { min-height: 1.5em; font-weight: 700; color: var(--rouge); }
 
 /* Réservation */
 .reserver .cadre { display: grid; grid-template-columns: 1.7fr 1fr; }
@@ -221,9 +230,14 @@ footer :focus-visible { outline-color: #fff; }
   .formule img { flex: none; aspect-ratio: 1.3; }
   .pied-set { grid-template-columns: 1fr; gap: 12px; padding: 18px 16px; }
   .pied-set p:nth-child(n) { text-align: left; }
-  .carte .cadre, .jeu .cadre, .reserver .cadre, .maison { display: block; }
+  .reserver .cadre, .maison { display: block; }
+  .carte .cadre { display: flex; flex-direction: column; }
+  .col.deux { display: contents; }
+  .deux > div, .deux > div + div { margin: 0; padding: 24px 16px 28px; }
+  .deux > div + div { order: 1; border-top: 2px solid var(--rouge); }
+  .col:last-child { order: 2; }
   .col, .col + .col { padding: 24px 16px 28px; border-left: 0; }
-  .col + .col, .jeu fieldset + fieldset, .venir { border-left: 0; border-top: 2px solid var(--rouge); }
+  .col + .col, .venir { border-left: 0; border-top: 2px solid var(--rouge); }
   .col img { width: calc(100% + 32px); margin: -24px -16px 24px; }
   .col .bas { display: none; }
   .jour li:nth-child(n+6), .formule img { display: none; }
@@ -236,7 +250,7 @@ footer :focus-visible { outline-color: #fff; }
   .semaine tbody th { grid-column: 1; align-self: center; }
   .semaine td:last-child { grid-column: 2; grid-row: 1; text-align: right !important; }
   .semaine td:last-child a { padding: 11px 0; font-size: 16px; }
-  .semaine tr { grid-template-columns: 124px 1fr; }
+  .semaine tr { grid-template-columns: 136px 1fr; }
   .semaine tbody th { font-size: 25px; }
   .semaine .plat { grid-column: 1 / -1; }
   .semaine td:nth-child(n+3):not(:last-child) { font-size: 16px; padding-top: 4px !important; }
@@ -244,8 +258,16 @@ footer :focus-visible { outline-color: #fff; }
   .maison img { min-height: 0; aspect-ratio: 1.1; }
   .maison > div { padding: 34px 20px 40px; }
   .maison p { font-size: 18px; }
-  .jeu fieldset, .jeu fieldset + fieldset { padding: 22px 16px 18px; }
-  .jeu legend, .jeu fieldset p { min-height: 0; }
+  .grille { padding: 10px; border: 0; border-block: 2px solid var(--rouge); }
+  .jeu .cadre { display: flex; flex-direction: column; }
+  .regle { display: contents; }
+  .regle > * { order: 1; margin: 0; padding: 0 16px; }
+  .regle h2 { order: -2; padding-top: 26px; margin-bottom: 12px; }
+  .regle h2 + p { order: -1; padding-bottom: 20px; }
+  .regle ul { margin: 8px 0; }
+  .regle li:first-child { border: 0; }
+  .regle .fini { padding-bottom: 14px; }
+  .venir .h { display: none; }
   form { grid-template-columns: 1fr; padding: 26px 16px 28px; }
   #heures label { width: calc(25% - 6px); }
   #heures span { min-width: 0; padding-inline: 2px; }
